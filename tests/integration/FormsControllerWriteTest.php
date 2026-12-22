@@ -1259,4 +1259,100 @@ final class FormsControllerWriteTest extends WP_UnitTestCase
         $this->assertSame( $existing->get_status(), $missing->get_status() );
         $this->assertSame( $existing->get_data()['code'], $missing->get_data()['code'] );
     }
+
+    /**
+     * @param string[] $capabilities
+     */
+    private function loginWithCapabilities( array $capabilities ): void
+    {
+        $userId = $this->factory->user->create( [ 'role' => 'subscriber' ] );
+
+        foreach ( $capabilities as $capability ) {
+            ( new \WP_User( $userId ) )->add_cap( $capability );
+        }
+
+        wp_set_current_user( $userId );
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function schemaSendingTo( string $to ): array
+    {
+        $schema = SchemaRepository::defaults();
+
+        $schema['notifications'][0]['to'] = $to;
+
+        return $schema;
+    }
+
+    /**
+     * The notification email carries every answer, so choosing its address is
+     * a way to read entries. `qform_manage_forms` alone must not allow it.
+     */
+    public function testUpdateRefusesANewRecipientFromAUserWhoCannotViewEntries(): void
+    {
+        $this->loginWithCapabilities( [ Capabilities::MANAGE_FORMS ] );
+        $formId = $this->createFormViaRest();
+
+        $response = $this->putSchema( $formId, $this->schemaSendingTo( 'me@example.com' ) );
+        $data     = $response->get_data();
+
+        $this->assertSame( 403, $response->get_status() );
+        $this->assertSame( 'qform_recipient_forbidden', $data['code'] );
+        $this->assertSame( 'notifications.0.to', $data['data']['errors'][0]['path'] );
+        $this->assertSame( '', ( new SchemaRepository() )->find( $formId )['notifications'][0]['to'] );
+        $this->assertSame( 'New quote form', get_post( $formId )->post_title );
+    }
+
+    public function testUpdateRefusesDroppingTheRecipientFromAUserWhoCannotViewEntries(): void
+    {
+        $this->loginAsManager();
+        $formId = $this->createFormViaRest();
+        $this->assertSame( 200, $this->putSchema( $formId, $this->schemaSendingTo( 'owner@example.com' ) )->get_status() );
+
+        $this->loginWithCapabilities( [ Capabilities::MANAGE_FORMS ] );
+        $schema                  = SchemaRepository::defaults();
+        $schema['notifications'] = [];
+
+        $this->assertSame( 403, $this->putSchema( $formId, $schema )->get_status() );
+        $this->assertSame( 'owner@example.com', ( new SchemaRepository() )->find( $formId )['notifications'][0]['to'] );
+    }
+
+    public function testAUserWhoCannotViewEntriesCanStillSaveEverythingElse(): void
+    {
+        $this->loginAsManager();
+        $formId = $this->createFormViaRest();
+        $this->assertSame( 200, $this->putSchema( $formId, $this->schemaSendingTo( 'owner@example.com' ) )->get_status() );
+
+        $this->loginWithCapabilities( [ Capabilities::MANAGE_FORMS ] );
+        $schema = $this->schemaSendingTo( 'owner@example.com' );
+
+        $schema['notifications'][0]['enabled'] = false;
+        $schema['notifications'][0]['subject'] = 'Changed';
+
+        $this->assertSame( 200, $this->putSchema( $formId, $schema )->get_status() );
+        $this->assertSame( 'Changed', ( new SchemaRepository() )->find( $formId )['notifications'][0]['subject'] );
+    }
+
+    public function testAnOlderFormWithoutNotificationsCanTurnThemOnWithTheDefaultRecipient(): void
+    {
+        $this->loginWithCapabilities( [ Capabilities::MANAGE_FORMS ] );
+        $formId                  = $this->createFormViaRest();
+        $schema                  = SchemaRepository::defaults();
+        $schema['notifications'] = [];
+        ( new SchemaRepository() )->save( $formId, $schema );
+
+        $this->assertSame( 200, $this->putSchema( $formId, $this->schemaSendingTo( '' ) )->get_status() );
+        $this->assertSame( 403, $this->putSchema( $formId, $this->schemaSendingTo( 'me@example.com' ) )->get_status() );
+    }
+
+    public function testAUserWhoCanViewEntriesCanChangeTheRecipient(): void
+    {
+        $this->loginWithCapabilities( [ Capabilities::MANAGE_FORMS, Capabilities::VIEW_ENTRIES ] );
+        $formId = $this->createFormViaRest();
+
+        $this->assertSame( 200, $this->putSchema( $formId, $this->schemaSendingTo( 'me@example.com' ) )->get_status() );
+        $this->assertSame( 'me@example.com', ( new SchemaRepository() )->find( $formId )['notifications'][0]['to'] );
+    }
 }

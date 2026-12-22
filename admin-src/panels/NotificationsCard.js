@@ -23,6 +23,8 @@ export default function NotificationsCard( { errorIndex } ) {
 	// The server validates both fields even when the toggle is off, so an error
 	// on them must stay visible or the user cannot fix it.
 	const showFields = enabled || toErrors.length > 0 || subjectErrors.length > 0;
+	// Display only: the server refuses the change itself.
+	const canChangeRecipients = window.quoteformBuilder?.canChangeRecipients !== false;
 	const change = ( key ) => ( value ) => dispatch( setNotification( key, value ) );
 
 	return (
@@ -46,10 +48,18 @@ export default function NotificationsCard( { errorIndex } ) {
 						value={ notification?.to ?? '' }
 						onChange={ change( 'to' ) }
 						errors={ toErrors }
-						help={ __(
-							'Separate addresses with commas. Leave empty to use the site’s admin email address.',
-							'quoteform'
-						) }
+						disabled={ ! canChangeRecipients }
+						help={
+							canChangeRecipients
+								? __(
+										'Separate addresses with commas. Leave empty to use the site’s admin email address.',
+										'quoteform'
+								  )
+								: __(
+										'Only users who can view entries can change this address. When it is empty, the email goes to the site’s admin email address.',
+										'quoteform'
+								  )
+						}
 					/>
 
 					<TextControl

@@ -2,9 +2,9 @@
 Contributors: miratnasrullayev
 Tags: cost calculator, quote calculator, price calculator, quote form, multi-step form
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.3
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -172,10 +172,11 @@ server, so the stored total is always the one your formulas give.
 = Will I get an email when someone submits a form? =
 
 Yes. Turn it on under the form's **Settings → Notifications**. New forms have it
-on by default. Forms created before version 0.2.0 have it off until you turn
+on by default. Forms created before version 1.0.1 have it off until you turn
 it on. Choose where the email goes and what its subject says. Leave
 **Send to** empty to use the site's admin email address, or list up to ten
-addresses separated by commas.
+addresses separated by commas. Only users with the `qform_view_entries`
+capability can change that address, because the email contains the answers.
 
 The email shows the form name, every answer, the price breakdown, the total and
 a link to the entry. When the form has an email field, replying to the email
@@ -265,7 +266,7 @@ PHP dependencies are installed with `composer install --no-dev`.
 
 == Changelog ==
 
-= 0.2.0 =
+= 1.0.1 =
 * New: email notifications for the site owner. Forms created before this
   version have them off — turn them on under Settings → Notifications.
 

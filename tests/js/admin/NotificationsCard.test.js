@@ -119,4 +119,25 @@ describe( 'NotificationsCard', () => {
 		expect( screen.getByLabelText( toggleLabel ) ).not.toBeChecked();
 		expect( screen.getByLabelText( 'Subject' ) ).toHaveAccessibleDescription( /Subject is required\./ );
 	} );
+
+	describe( 'when the user cannot view entries', () => {
+		beforeEach( () => {
+			window.quoteformBuilder = { canChangeRecipients: false };
+		} );
+
+		afterEach( () => {
+			delete window.quoteformBuilder;
+		} );
+
+		it( 'locks the address, says why, and leaves the subject editable', async () => {
+			await renderLoaded( {
+				notifications: [ { type: 'admin', enabled: true, to: 'owner@b.co', subject: 'S' } ],
+			} );
+
+			expect( screen.getByLabelText( 'Send to' ) ).toBeDisabled();
+			expect( screen.getByLabelText( 'Send to' ) ).toHaveValue( 'owner@b.co' );
+			expect( screen.getByLabelText( 'Send to' ) ).toHaveAccessibleDescription( /Only users who can view entries/ );
+			expect( screen.getByLabelText( 'Subject' ) ).toBeEnabled();
+		} );
+	} );
 } );

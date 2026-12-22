@@ -89,6 +89,12 @@ final class BuilderPage
             true
         );
 
+        wp_add_inline_script(
+            'quoteform-builder',
+            'window.quoteformBuilder = ' . wp_json_encode( self::config() ) . ';',
+            'before'
+        );
+
         wp_enqueue_style(
             'quoteform-builder',
             QFORM_URL . 'build/style-index.css',
@@ -99,5 +105,15 @@ final class BuilderPage
         wp_style_add_data( 'quoteform-builder', 'rtl', 'replace' );
 
         wp_set_script_translations( 'quoteform-builder', 'quoteform', QFORM_PATH . 'languages' );
+    }
+
+    /**
+     * Yalnız interfeys üçündür: icazəni `FormsController::updateItem()` tətbiq edir.
+     *
+     * @return array{canChangeRecipients: bool}
+     */
+    public static function config(): array
+    {
+        return [ 'canChangeRecipients' => current_user_can( Capabilities::VIEW_ENTRIES ) ];
     }
 }

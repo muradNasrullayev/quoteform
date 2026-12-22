@@ -342,6 +342,10 @@ final class FormsController
             );
         }
 
+        if ( ! current_user_can( Capabilities::VIEW_ENTRIES ) && self::recipientsIn( $schema ) !== $this->storedRecipients( $formId ) ) {
+            return $this->recipientForbidden();
+        }
+
         // Checked, and failed on, BEFORE the schema is written: a failed
         // title update this way leaves nothing changed at all (the schema
         // write below never runs), which is a smaller inconsistent window
@@ -379,6 +383,49 @@ final class FormsController
             ],
             200
         );
+    }
+
+    /**
+     * The notification email carries every answer, so choosing its address is
+     * a way to read entries. That needs `qform_view_entries`, not only
+     * `qform_manage_forms`. An unchanged address is always accepted.
+     */
+    private function recipientForbidden(): WP_Error
+    {
+        $result = new ValidationResult();
+        $result->addError( 'notifications.0.to', 'forbidden', __( 'Only users who can view entries can change this address.', 'quoteform' ) );
+
+        return new WP_Error(
+            'qform_recipient_forbidden',
+            __( 'The form could not be saved.', 'quoteform' ),
+            [
+                'status' => 403,
+                'errors' => $result->getErrors(),
+            ]
+        );
+    }
+
+    /**
+     * An unreadable stored schema has no known recipient, so it counts as
+     * empty (the site's admin email address).
+     */
+    private function storedRecipients( int $formId ): string
+    {
+        try {
+            return self::recipientsIn( $this->repository->find( $formId ) ?? [] );
+        } catch ( CorruptSchemaException $exception ) {
+            return '';
+        }
+    }
+
+    /**
+     * @param array<string, mixed> $schema
+     */
+    private static function recipientsIn( array $schema ): string
+    {
+        $to = $schema['notifications'][0]['to'] ?? '';
+
+        return is_string( $to ) ? $to : '';
     }
 
     /**
