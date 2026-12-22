@@ -131,6 +131,12 @@ Quoteform itself makes no request to any external server, loads no fonts or
 scripts from a CDN, and collects no usage statistics. Notification emails leave
 your site only through its own mail setup (`wp_mail()`).
 
+= Contact us =
+
+Questions, problems or ideas? Email us at
+[muradnesrullayev19@gmail.com](mailto:muradnesrullayev19@gmail.com) or write in
+the [support forum](https://wordpress.org/support/plugin/quoteform/).
+
 = Support this free project =
 
 Quoteform is free and will always stay free. If it helps you, a
@@ -297,6 +303,8 @@ PHP dependencies are installed with `composer install --no-dev`.
   version have them off — turn them on under Settings → Notifications.
 * New: after your first quote arrives, a notice in the admin area asks for a
   review. You can close it for good or postpone it for 30 days.
+* New: our support email address is shown on the Quoteform screens and in the
+  plugin's row on the Plugins screen.
 * The plugin name, tags and description say more clearly what Quoteform does.
 
 = 0.1.3 =

@@ -63,7 +63,9 @@ final class BuilderPage
 
     public static function renderRoot(): void
     {
-        echo '<div class="wrap"><div id="quoteform-root"></div></div>';
+        echo '<div class="wrap">';
+        PluginLinks::renderContact();
+        echo '<div id="quoteform-root"></div></div>';
     }
 
     public static function enqueueAssets( string $hookSuffix ): void

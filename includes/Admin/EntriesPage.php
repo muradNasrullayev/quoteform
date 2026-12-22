@@ -92,7 +92,9 @@ final class EntriesPage
 
     public static function renderRoot(): void
     {
-        echo '<div class="wrap"><div id="quoteform-entries-root" class="quoteform_builder"></div></div>';
+        echo '<div class="wrap">';
+        PluginLinks::renderContact();
+        echo '<div id="quoteform-entries-root" class="quoteform_builder"></div></div>';
     }
 
     public static function enqueueAssets( string $hookSuffix ): void
