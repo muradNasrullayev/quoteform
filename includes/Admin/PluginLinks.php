@@ -7,8 +7,7 @@ namespace Quoteform\Admin;
 /**
  * Plugins siyahısında Quoteform sətrinə «Rate Quoteform» linki.
  *
- * Qəsdən yalnız sətir linkidir: notice, popup və ya təkrar xatırlatma yoxdur —
- * wp.org qaydaları dashboard-u ələ keçirən rəy istəklərini qadağan edir.
+ * Burada yalnız sətir linki var; ilk müraciətdən sonrakı bildiriş `ReviewNotice`-dadır.
  */
 final class PluginLinks
 {

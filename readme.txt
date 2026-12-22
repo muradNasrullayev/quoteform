@@ -1,6 +1,6 @@
-=== Quoteform – Quote & Cost Calculator Form ===
+=== Quoteform – Cost Calculator, Price Estimator & Quote Form ===
 Contributors: miratnasrullayev
-Tags: cost calculator, quote calculator, price calculator, quote form, multi-step form
+Tags: cost calculator, quote calculator, price calculator, quote form, cost estimation
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,18 +8,25 @@ Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Build quote and cost calculator forms with a live price, conditional logic and steps. Collect the quotes visitors submit. Free, no paid upgrade.
+Cost calculator and quote form builder with live price estimates, multi-step forms, conditional logic and email notifications. Free forever, no pro.
 
 == Description ==
 
-Quoteform is a quote and cost calculator form builder for one job: working out
-a price. A visitor picks a configuration — three rooms, two bathrooms, express
-turnaround — and sees an instant estimate. When they submit the form, the quote
-arrives on your Entries screen. That is a different problem from a contact form,
-and Quoteform is built for it rather than around it.
+Quoteform is a free cost calculator and quote form builder for WordPress. A
+visitor picks a configuration — three rooms, two bathrooms, express turnaround —
+and sees an instant price estimate. When they submit the form, the quote arrives
+on your Entries screen and in your inbox.
 
-Use it for a cleaning or moving quote, a printing or web design estimate, an
-event or rental price, or any service where the price depends on the answers.
+A contact form only collects a message. Quoteform also works out the price, so
+visitors know what a job costs before they write to you.
+
+= What you can build =
+
+* **Service cost calculator** — cleaning, moving, landscaping or repairs.
+* **Construction and renovation estimate** — price by area, material and extras.
+* **Project price estimator** — web design, printing, photography or marketing.
+* **Event and rental quote** — price by guests, days or equipment.
+* **Request a quote form** — any service whose price depends on the answers.
 
 Conditional logic and multi-step forms are the two features that calculator
 plugins usually keep behind a paid upgrade. Here they are simply part of the
@@ -124,6 +131,14 @@ Quoteform itself makes no request to any external server, loads no fonts or
 scripts from a CDN, and collects no usage statistics. Notification emails leave
 your site only through its own mail setup (`wp_mail()`).
 
+= Support this free project =
+
+Quoteform is free and will always stay free. If it helps you, a
+[review on WordPress.org](https://wordpress.org/support/plugin/quoteform/reviews/#new-post)
+makes us happy and motivates us to keep improving it. After your first quote
+arrives, the plugin asks for a review in the admin area. You can close that
+notice for good or postpone it for 30 days.
+
 = Privacy =
 
 Submitted entries stay in your own WordPress database. Each entry stores the
@@ -162,6 +177,17 @@ another role without handing over the rest of the site settings.
 
 Yes. There is no paid version to upgrade to, no add-ons to buy, no license key
 to enter and no account to create. Nothing in the plugin is locked.
+
+= How do I add a cost calculator to my WordPress site? =
+
+Create a form under **Quoteform**, add the fields that affect the price, and
+write the formula on the **Pricing** tab. Then place the form on a page with the
+**Quote form** block, the shortcode or the Elementor widget.
+
+= Can I show a price estimate before the visitor submits? =
+
+Yes. The total updates while the visitor answers, and the last step shows the
+breakdown.
 
 = Can visitors submit the form? =
 
@@ -269,6 +295,9 @@ PHP dependencies are installed with `composer install --no-dev`.
 = 1.0.1 =
 * New: email notifications for the site owner. Forms created before this
   version have them off — turn them on under Settings → Notifications.
+* New: after your first quote arrives, a notice in the admin area asks for a
+  review. You can close it for good or postpone it for 30 days.
+* The plugin name, tags and description say more clearly what Quoteform does.
 
 = 0.1.3 =
 * New: a "Rate Quoteform" link in the plugin's row on the Plugins screen.

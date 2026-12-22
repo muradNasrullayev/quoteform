@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       Quoteform – Quote & Cost Calculator Form
+ * Plugin Name:       Quoteform – Cost Calculator, Price Estimator & Quote Form
  * Plugin URI:        https://wordpress.org/plugins/quoteform/
- * Description:       Multi-step quote calculator and conditional logic forms. Free, with no paid upgrade.
+ * Description:       Build cost calculators and quote forms with live price estimates, multi-step forms and conditional logic. Free forever.
  * Version:           1.0.1
  * Requires at least: 6.2
  * Requires PHP:      7.4

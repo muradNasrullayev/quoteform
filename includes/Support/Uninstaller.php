@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Quoteform\Support;
 
+use Quoteform\Admin\ReviewNotice;
 use Quoteform\Entries\EntriesTable;
 use Quoteform\Entries\EntryPreferences;
 use Quoteform\Forms\FormPostType;
@@ -116,5 +117,6 @@ final class Uninstaller
     private static function deleteUserPreferences(): void
     {
         delete_metadata( 'user', 0, EntryPreferences::META, '', true );
+        delete_metadata( 'user', 0, ReviewNotice::META, '', true );
     }
 }
