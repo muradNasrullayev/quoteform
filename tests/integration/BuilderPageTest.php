@@ -146,6 +146,29 @@ final class BuilderPageTest extends WP_UnitTestCase
         $this->assertSame( 'replace', wp_styles()->get_data( 'quoteform-builder', 'rtl' ) );
     }
 
+    public function testTheBuilderKnowsWhetherTheUserMayChangeRecipients(): void
+    {
+        $userId = $this->factory->user->create( [ 'role' => 'subscriber' ] );
+        $user   = new \WP_User( $userId );
+        $user->add_cap( Capabilities::MANAGE_FORMS );
+        wp_set_current_user( $userId );
+
+        $this->assertSame( [ 'canChangeRecipients' => false ], BuilderPage::config() );
+
+        $user->add_cap( Capabilities::VIEW_ENTRIES );
+        wp_set_current_user( 0 );
+        wp_set_current_user( $userId );
+
+        $this->assertSame( [ 'canChangeRecipients' => true ], BuilderPage::config() );
+
+        BuilderPage::enqueueAssets( $this->registerMenuPageAsAdministrator() );
+
+        $this->assertStringContainsString(
+            'window.quoteformBuilder = {"canChangeRecipients":true};',
+            implode( '', array_filter( (array) wp_scripts()->get_data( 'quoteform-builder', 'before' ) ) )
+        );
+    }
+
     public function testTheRootNodeIsRendered(): void
     {
         ob_start();

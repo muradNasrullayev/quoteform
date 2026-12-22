@@ -154,6 +154,13 @@ final class EntryRepository
         return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE status = 'completed' AND read_at IS NULL", EntriesTable::name() ) );
     }
 
+    public function hasCompleted(): bool
+    {
+        global $wpdb;
+
+        return null !== $wpdb->get_var( $wpdb->prepare( "SELECT id FROM %i WHERE status = 'completed' LIMIT 1", EntriesTable::name() ) );
+    }
+
     /**
      * @return int[]
      */

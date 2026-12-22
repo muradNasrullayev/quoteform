@@ -1,25 +1,32 @@
-=== Quoteform – Quote & Cost Calculator Form ===
+=== Quoteform – Cost Calculator, Price Estimator & Quote Form ===
 Contributors: miratnasrullayev
-Tags: cost calculator, quote calculator, price calculator, quote form, multi-step form
+Tags: cost calculator, quote calculator, price calculator, quote form, cost estimation
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.3
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Build quote and cost calculator forms with a live price, conditional logic and steps. Collect the quotes visitors submit. Free, no paid upgrade.
+Cost calculator and quote form builder with live price estimates, multi-step forms, conditional logic and email notifications. Free forever, no pro.
 
 == Description ==
 
-Quoteform is a quote and cost calculator form builder for one job: working out
-a price. A visitor picks a configuration — three rooms, two bathrooms, express
-turnaround — and sees an instant estimate. When they submit the form, the quote
-arrives on your Entries screen. That is a different problem from a contact form,
-and Quoteform is built for it rather than around it.
+Quoteform is a free cost calculator and quote form builder for WordPress. A
+visitor picks a configuration — three rooms, two bathrooms, express turnaround —
+and sees an instant price estimate. When they submit the form, the quote arrives
+on your Entries screen and in your inbox.
 
-Use it for a cleaning or moving quote, a printing or web design estimate, an
-event or rental price, or any service where the price depends on the answers.
+A contact form only collects a message. Quoteform also works out the price, so
+visitors know what a job costs before they write to you.
+
+= What you can build =
+
+* **Service cost calculator** — cleaning, moving, landscaping or repairs.
+* **Construction and renovation estimate** — price by area, material and extras.
+* **Project price estimator** — web design, printing, photography or marketing.
+* **Event and rental quote** — price by guests, days or equipment.
+* **Request a quote form** — any service whose price depends on the answers.
 
 Conditional logic and multi-step forms are the two features that calculator
 plugins usually keep behind a paid upgrade. Here they are simply part of the
@@ -39,6 +46,8 @@ plugin.
   equals, does not equal, greater than, greater than or equal, less than, less
   than or equal, contains, does not contain, is empty and is not empty.
 * **Settings** — currency, currency position and the number of decimal places.
+* **Notifications** — email yourself every quote: the answers, the price
+  breakdown and the total, to one or more addresses.
 
 = Showing a form to visitors =
 
@@ -77,9 +86,8 @@ visitor cannot change the price that gets stored.
 
 = What this version does not do =
 
-Quoteform does not send email notifications, does not take payments and does
-not let a visitor save a form and come back to it later. Entries are only on
-the Entries screen and in the CSV export.
+Quoteform does not take payments and does not let a visitor save a form and
+come back to it later. It does not email the visitor a copy of their quote yet.
 
 = Formulas, without writing code =
 
@@ -119,8 +127,23 @@ contain a form.
 = Free, and that is the whole plan =
 
 No pro version, no add-ons, no license key, no account and no hosted service.
-Quoteform sends no data anywhere: it makes no request to any external server,
-loads no fonts or scripts from a CDN, and collects no usage statistics.
+Quoteform itself makes no request to any external server, loads no fonts or
+scripts from a CDN, and collects no usage statistics. Notification emails leave
+your site only through its own mail setup (`wp_mail()`).
+
+= Contact us =
+
+Questions, problems or ideas? Email us at
+[muradnesrullayev19@gmail.com](mailto:muradnesrullayev19@gmail.com) or write in
+the [support forum](https://wordpress.org/support/plugin/quoteform/).
+
+= Support this free project =
+
+Quoteform is free and will always stay free. If it helps you, a
+[review on WordPress.org](https://wordpress.org/support/plugin/quoteform/reviews/#new-post)
+makes us happy and motivates us to keep improving it. After your first quote
+arrives, the plugin asks for a review in the admin area. You can close that
+notice for good or postpone it for 30 days.
 
 = Privacy =
 
@@ -132,6 +155,9 @@ address with each entry** in the form settings. It is off by default.
 
 The answers can contain personal data, such as a name or an email address,
 when your form asks for it. Mention this in your site's privacy policy.
+
+The notification email contains the visitor's answers. It goes to the addresses
+you choose, through your site's mail setup.
 
 == Installation ==
 
@@ -158,6 +184,17 @@ another role without handing over the rest of the site settings.
 Yes. There is no paid version to upgrade to, no add-ons to buy, no license key
 to enter and no account to create. Nothing in the plugin is locked.
 
+= How do I add a cost calculator to my WordPress site? =
+
+Create a form under **Quoteform**, add the fields that affect the price, and
+write the formula on the **Pricing** tab. Then place the form on a page with the
+**Quote form** block, the shortcode or the Elementor widget.
+
+= Can I show a price estimate before the visitor submits? =
+
+Yes. The total updates while the visitor answers, and the last step shows the
+breakdown.
+
 = Can visitors submit the form? =
 
 Yes. The submission is stored as an entry in your WordPress database, and you
@@ -166,7 +203,20 @@ server, so the stored total is always the one your formulas give.
 
 = Will I get an email when someone submits a form? =
 
-Not in this version. Check the Entries screen, or export the entries to CSV.
+Yes. Turn it on under the form's **Settings → Notifications**. New forms have it
+on by default. Forms created before version 1.0.1 have it off until you turn
+it on. Choose where the email goes and what its subject says. Leave
+**Send to** empty to use the site's admin email address, or list up to ten
+addresses separated by commas. Only users with the `qform_view_entries`
+capability can change that address, because the email contains the answers.
+
+The email shows the form name, every answer, the price breakdown, the total and
+a link to the entry. When the form has an email field, replying to the email
+writes to the visitor.
+
+Quoteform sends the email with `wp_mail()`, so an SMTP plugin is recommended
+for reliable delivery. If sending fails, the entry is still saved, the visitor
+still sees the success message, and the Entries screen shows a warning.
 
 = Do I need Elementor, Divi or a page builder? =
 
@@ -247,6 +297,15 @@ To rebuild the assets from source:
 PHP dependencies are installed with `composer install --no-dev`.
 
 == Changelog ==
+
+= 1.0.1 =
+* New: email notifications for the site owner. Forms created before this
+  version have them off — turn them on under Settings → Notifications.
+* New: after your first quote arrives, a notice in the admin area asks for a
+  review. You can close it for good or postpone it for 30 days.
+* New: our support email address is shown on the Quoteform screens and in the
+  plugin's row on the Plugins screen.
+* The plugin name, tags and description say more clearly what Quoteform does.
 
 = 0.1.3 =
 * New: a "Rate Quoteform" link in the plugin's row on the Plugins screen.
