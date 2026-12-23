@@ -1,10 +1,10 @@
-=== Quoteform – Cost Calculator, Price Estimator & Quote Form ===
+=== Quoteform – Cost Calculator Form, Price Estimator & Quote Form ===
 Contributors: miratnasrullayev
 Tags: cost calculator, quote calculator, price calculator, quote form, cost estimation
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -297,6 +297,9 @@ To rebuild the assets from source:
 PHP dependencies are installed with `composer install --no-dev`.
 
 == Changelog ==
+
+= 1.0.2 =
+* The plugin name now says "Cost Calculator Form".
 
 = 1.0.1 =
 * New: email notifications for the site owner. Forms created before this
